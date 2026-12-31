@@ -17,19 +17,70 @@ function openPhoto(src){
  const close=overlay.querySelector("button");Object.assign(close.style,{position:"absolute",top:"18px",right:"22px",background:"none",border:0,color:"white",fontSize:"36px",cursor:"pointer"});
  overlay.addEventListener("click",e=>{if(e.target===overlay||e.target===close)overlay.remove()});document.body.appendChild(overlay);
 }
-document.getElementById("openButton").addEventListener("click",()=>{
- document.getElementById("story").scrollIntoView({behavior:"smooth"});
- burst(window.innerWidth/2,window.innerHeight*.38,85);
+document.getElementById("openButton").addEventListener("click", () => {
+  if (Date.now() < target) return;
+
+  document.getElementById("story").scrollIntoView({
+    behavior: "smooth"
+  });
+
+  burst(window.innerWidth / 2, window.innerHeight * 0.38, 85);
 });
 document.getElementById("replayButton").addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
-const target=new Date("2027-01-01T00:00:00+07:00").getTime();
-function tick(){
- let diff=Math.max(0,target-Date.now());
- const vals=[Math.floor(diff/86400000),Math.floor(diff/3600000)%24,Math.floor(diff/60000)%60,Math.floor(diff/1000)%60];
- ["days","hours","minutes","seconds"].forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(2,"0"));
- if(diff===0)document.querySelector(".countdown-section h2").innerHTML="Selamat Tahun <em>Baru!</em>";
+// Countdown menuju Tahun Baru 2027 (WIB)
+const target = new Date("2027-01-01T00:00:00+07:00").getTime();
+
+const openButton = document.getElementById("openButton");
+const countdownStatus = document.getElementById("countdownStatus");
+const tapNote = document.getElementById("tapNote");
+
+const daysElement = document.getElementById("days");
+const hoursElement = document.getElementById("hours");
+const minutesElement = document.getElementById("minutes");
+const secondsElement = document.getElementById("seconds");
+
+function tick() {
+  const diff = target - Date.now();
+
+  if (diff <= 0) {
+    daysElement.textContent = "00";
+    hoursElement.textContent = "00";
+    minutesElement.textContent = "00";
+    secondsElement.textContent = "00";
+
+    document.querySelector(".intro-countdown h2").innerHTML =
+      "Happy New <em>Year!</em>";
+
+    countdownStatus.textContent =
+      "A new chapter begins. Your surprise is ready, Mawar! ♡";
+
+    openButton.disabled = false;
+    openButton.innerHTML = "Open your New Year gift ♡";
+
+    tapNote.textContent = "your little surprise is finally here";
+
+    return;
+  }
+
+  daysElement.textContent = String(
+    Math.floor(diff / 86400000)
+  ).padStart(2, "0");
+
+  hoursElement.textContent = String(
+    Math.floor(diff / 3600000) % 24
+  ).padStart(2, "0");
+
+  minutesElement.textContent = String(
+    Math.floor(diff / 60000) % 60
+  ).padStart(2, "0");
+
+  secondsElement.textContent = String(
+    Math.floor(diff / 1000) % 60
+  ).padStart(2, "0");
 }
-tick();setInterval(tick,1000);
+
+tick();
+setInterval(tick, 250);
 const canvas=document.getElementById("fireworks"),ctx=canvas.getContext("2d");let particles=[];
 function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
 resize();addEventListener("resize",resize);
@@ -44,10 +95,7 @@ function animate(){
  ctx.globalAlpha=1;requestAnimationFrame(animate);
 }
 animate();
-document.getElementById("fireworkButton").addEventListener("click",()=>{
- for(let i=0;i<5;i++)setTimeout(()=>burst(innerWidth*(.2+Math.random()*.6),innerHeight*(.15+Math.random()*.35),65),i*180);
- document.getElementById("wish").textContent="Semoga semua harapan baik menemukan jalan pulang kepada kita. ♡";
-});
+
 let auto=0;setInterval(()=>{if(auto++%4===0)burst(Math.random()*innerWidth,Math.random()*innerHeight*.5,24)},2200);
 
 
