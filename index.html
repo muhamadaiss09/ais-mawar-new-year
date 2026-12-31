@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100d25">
+<title>Ais & Mawar | A New Year, Our Little Universe ✨</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="fireworks" aria-hidden="true"></canvas>
+<div class="grain"></div>
+<div class="stars" aria-hidden="true"></div>
+<main>
+  <section class="intro" id="intro">
+    <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+    <div class="intro-content">
+      <div class="tiny-label"><span class="pulse"></span> A LITTLE NEW YEAR SURPRISE</div>
+      <div class="envelope-wrap" aria-hidden="true">
+        <div class="envelope"><div class="envelope-flap"></div><div class="envelope-heart">♥</div></div>
+        <span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span>
+      </div>
+      <p class="eyebrow">A little universe made for you</p>
+      <h1>For my<br><em>apple of my eyes.</em></h1>
+      <p class="intro-copy">To Mawar, from Ais.<br>Different cities, one heart.</p>
+      <button class="open-button" id="openButton">Open your New Year gift <span>♡</span></button>
+      <p class="tap-note">a little surprise, made with love</p>
+    </div>
+    <div class="scroll-hint">SCROLL TO FEEL THE LOVE <span>↓</span></div>
+  </section>
+
+  <section class="welcome section-pad" id="story">
+    <div class="section-kicker">✦ &nbsp; A NOTE FROM AIS TO MAWAR</div>
+    <h2>Hey, <em>my favourite person.</em></h2>
+    <p class="lead">Before we step into another chapter, this is what I wish for you.</p>
+    <div class="message-card">
+      <span class="quote-mark">“</span>
+      <p>Happy New Year to you, my favourite person. I hope this year brings you endless happiness, peace, love, and beautiful memories. May you and your family always stay healthy, safe, and surrounded by genuine happiness.</p>
+      <p>I hope you achieve everything you've been working towards, get closer to your dreams, and experience all the beautiful things life has to offer.</p>
+      <p>This year, I hope you learn to be kinder to yourself. Don't overthink everything, don't let temporary problems steal your happiness, and never put too much pressure on yourself. You're allowed to make mistakes, have bad days, feel emotional, and take breaks whenever you need them. Not everything has to be figured out immediately. Trust your journey and remember that everything takes time.</p>
+      <p>I hope you never lose your beautiful heart just because life gets difficult. Keep being genuine, caring, and kind, but don't forget to give yourself the same love you give to others. Protect your peace, appreciate your progress, and never doubt your worth.</p>
+      <p>May this year bring you more smiles than tears, more achievements than disappointments, more unforgettable memories, and countless reasons to be proud of yourself. Whatever comes your way, I hope you face it with courage and never stop believing in yourself.</p>
+      <p>Happy New Year once again. May this chapter be filled with blessings, beautiful beginnings, personal growth, and everything your heart has been wishing for. You deserve happiness, not just this year, but every single day of your life. 🤍</p>
+      <div class="signature">With all my love, Ais <span>♥</span></div>
+    </div>
+  </section>
+
+  <section class="memories section-pad">
+    <div class="section-kicker">OUR LITTLE UNIVERSE</div>
+    <h2>Potongan kecil<br><em>tentang kita.</em></h2>
+    <p class="section-desc">10 little pieces of us, and a thousand feelings behind them.</p>
+    <div class="photo-grid" id="photoGrid"></div>
+    <p class="photo-note">Setiap foto punya cerita. Dan setiap cerita, punya kamu. ♡</p>
+  </section>
+
+  <section class="distance section-pad">
+    <div class="moon">☾</div>
+    <div class="section-kicker">SAME SKY, DIFFERENT PLACES</div>
+    <h2>Di bawah langit<br>yang <em>sama.</em></h2>
+    <p class="distance-copy">Jakarta and Klaten may be miles apart, but I hope you remember that you are never far from my thoughts. When we look up at the night sky, we are still beneath the same stars. Until the day we can welcome a new year side by side, let this be our little reminder that distance is only a part of our story, never the whole story.</p>
+    <div class="promise"><span>♡</span><p>Since 23 March 2026<br>and still choosing us, every day.</p></div>
+  </section>
+
+  <section class="countdown-section section-pad">
+    <div class="section-kicker">A NEW CHAPTER BEGINS</div>
+    <h2>Menuju <em>2027</em></h2>
+    <p class="section-desc">A fresh chapter for you, for me, and for the little world we share.</p>
+    <div class="countdown" id="countdown">
+      <div><strong id="days">00</strong><span>HARI</span></div><i>:</i>
+      <div><strong id="hours">00</strong><span>JAM</span></div><i>:</i>
+      <div><strong id="minutes">00</strong><span>MENIT</span></div><i>:</i>
+      <div><strong id="seconds">00</strong><span>DETIK</span></div>
+    </div>
+    <button class="firework-button" id="fireworkButton">Make a wish with me <span>✧</span></button>
+    <p class="wish" id="wish">Close your eyes for a moment. Make a little wish for us.</p>
+  </section>
+
+  <section class="ending section-pad">
+    <div class="section-kicker">ONE MORE LITTLE SURPRISE</div>
+    <h2>Our story is<br><em>still unfolding.</em></h2>
+    <p class="ending-copy">Tap the button below. There's one more thing I want you to keep close.</p>
+    <button class="firework-button" id="secretButton">Open your secret note ♡</button>
+    <div id="secretNote" class="message-card" hidden>
+      <p>Dear Mawar, wherever this year takes us, I hope we keep finding reasons to smile, keep growing into better versions of ourselves, and keep making beautiful memories. One day, I hope this distance becomes a story we tell while sitting next to each other.</p>
+      <p>Until then, please take care of yourself for me. I'm always cheering for you.</p>
+      <div class="signature">Your Ais, always. 🤍</div>
+    </div>
+    <div class="ending-star">✦</div>
+    <p class="section-kicker">NO MATTER THE DISTANCE</p>
+    <h2>Happy New Year,<br><em>Mawar, my favourite person.</em></h2>
+    <p class="ending-copy">For every laugh we have shared, every longing we have carried, and every beautiful memory still waiting for us.</p>
+    <p class="big-love">I choose you. Again and again. <span>♥</span></p>
+    <div class="final-line">Jakarta to Klaten, with love. From Ais, always.</div>
+    <button class="replay" id="replayButton">Ulangi dari awal ↗</button>
+  </section>
+</main>
+<footer>MADE WITH ♡ BY AIS, JUST FOR MAWAR · SINCE 23.03.2026</footer>
+<script src="script.js"></script>
+</body></html>
